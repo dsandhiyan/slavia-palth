@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE SHADOW-TAX COURTYARDS // Speculative World & Generative System</title>
+
+  <!-- Google Fonts: Instrument Serif, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sandstone: '#EFE7D6',
+            travertine: '#E5DAC4',
+            ink: '#111420',
+            brass: '#B5832A',
+            terracotta: '#B85334',
+            glare: '#FFFDF5',
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --sandstone: #EFE7D6;
+      --travertine: #E5DAC4;
+      --ink: #111420;
+      --brass: #B5832A;
+      --terracotta: #B85334;
+      --glare: #FFFDF5;
+      --hairline: rgba(17, 20, 32, 0.18);
+    }
+
+    body {
+      background-color: var(--sandstone);
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      background-image:
+        radial-gradient(rgba(17, 20, 32, 0.04) 1px, transparent 0),
+        linear-gradient(to right, rgba(17, 20, 32, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 20, 32, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px, 96px 96px, 96px 96px;
+    }
+
+    .hairline {
+      border-color: var(--hairline);
+    }
+
+    /* Custom Solar Range Slider */
+    input[type="range"].solar-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, #111420 0%, #B85334 20%, #FFFDF5 50%, #B5832A 80%, #111420 100%);
+      border: 1px solid rgba(17, 20, 32, 0.35);
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"].solar-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #111420;
+      border: 2px solid #FFFDF5;
+      box-shadow: 0 0 0 1px #111420;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].solar-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      background: #B5832A;
+    }
+
+    /* Hard Architectural Shadow Shift on Lexicon Cards */
+    .law-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 4px 4px 0px rgba(17, 20, 32, 0.9);
+    }
+
+    .law-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0px rgba(17, 20, 32, 0.95);
+    }
+
+    /* Active Toggle Button */
+    .toggle-btn {
+      transition: all 0.15s ease;
+    }
+    .toggle-btn[data-active="true"] {
+      background-color: #111420;
+      color: #FFFDF5;
+      border-color: #111420;
+    }
+    .toggle-btn[data-active="false"] {
+      background-color: #EFE7D6;
+      color: #111420;
+      border-color: rgba(17, 20, 32, 0.3);
+    }
+    .toggle-btn[data-active="false"]:hover {
+      background-color: #E5DAC4;
+    }
+
+    /* Noon-Null Pulse */
+    @keyframes glarePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 253, 245, 0.7); }
+      50% { box-shadow: 0 0 24px 4px rgba(181, 131, 42, 0.45); }
+    }
+    .noon-pulse {
+      animation: glarePulse 1.8s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-ink selection:text-glare">
+
+  <!-- STICKY TOP NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-sandstone/95 backdrop-blur-sm border-b hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <a href="#simulator" class="flex items-center gap-2.5 group">
+        <span class="w-3 h-3 bg-ink inline-block group-hover:bg-brass transition-colors"></span>
+        <span class="font-mono text-xs sm:text-sm font-semibold tracking-widest uppercase">Shadow-Tax Courtyards</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2 font-mono text-[11px] tracking-wider uppercase">
+        <a href="#simulator" class="px-2.5 py-1.5 rounded hover:bg-travertine transition-colors">[01 SIMULATOR]</a>
+        <a href="#city" class="px-2.5 py-1.5 rounded hover:bg-travertine transition-colors">[02 THE CITY]</a>
+        <a href="#clock" class="px-2.5 py-1.5 rounded hover:bg-travertine transition-colors">[03 SOLAR CLOCK]</a>
+        <a href="#factions" class="px-2.5 py-1.5 rounded hover:bg-travertine transition-colors">[04 FACTIONS]</a>
+        <a href="#metaphors" class="px-2.5 py-1.5 rounded hover:bg-travertine transition-colors">[05 METAPHORS]</a>
+        <a href="#spec" class="px-2.5 py-1.5 rounded hover:bg-travertine transition-colors">[06 GENERATIVE SPEC]</a>
+      </nav>
+
+      <div class="font-mono text-[10px] sm:text-xs text-brass font-medium tracking-widest hidden sm:block">
+        LAT 26.9° N
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 01: HERO & LIVE INTERACTIVE ISOMETRIC SHADOW-TAX SIMULATOR    -->
+    <!-- ===================================================================== -->
+    <section id="simulator" class="pt-10 pb-16 border-b hairline">
+      <!-- Technical Metadata Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-widest uppercase text-ink/70 mb-4">
+        <span>[LAT 26.9° N // SOL-TAX REGISTRY // LONG-FORM GENERATIVE WORLD]</span>
+        <span class="text-terracotta font-semibold">PLATE 01 — LIVE RAYCAST SURVEY</span>
+      </div>
+
+      <!-- Title & Subtitle -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8">
+        <div class="lg:col-span-8">
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-ink">
+            THE SHADOW-TAX <span class="italic text-brass">COURTYARDS</span>
+          </h1>
+        </div>
+        <div class="lg:col-span-4">
+          <p class="text-sm sm:text-base text-ink/85 leading-relaxed border-l-2 border-brass pl-4">
+            In a sun-baked desert metropolis, land is worthless and darkness is currency. Every building is a weapon of subtraction, and the sun is the invisible law enforcement moving property lines across the stone.
+          </p>
+        </div>
+      </div>
+
+      <!-- SIMULATOR WORKBENCH CONTAINER -->
+      <div class="bg-travertine border hairline rounded-lg overflow-hidden shadow-[6px_6px_0px_#111420]">
+        <!-- Top Telemetry Bar -->
+        <div class="bg-ink text-glare px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-wider">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <span>SEED: <strong id="tel-seed" class="text-brass">0x7F3A9C</strong></span>
+            <span>TIME: <strong id="tel-time" class="text-glare">09:30</strong></span>
+            <span>AZIMUTH: <strong id="tel-az" class="text-sandstone">112.4°</strong></span>
+            <span>ELEVATION: <strong id="tel-el" class="text-sandstone">48.2°</strong></span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span>METERED SHADE: <strong id="tel-shade" class="text-brass">34.2%</strong></span>
+            <span id="tel-anomaly" class="px-2 py-0.5 rounded bg-sandstone/15 text-glare border border-glare/20">NOMINAL</span>
+          </div>
+        </div>
+
+        <!-- Canvas Viewport -->
+        <div class="relative w-full h-[380px] sm:h-[460px] lg:h-[520px] bg-sandstone overflow-hidden">
+          <canvas id="courtyardCanvas" class="block w-full h-full"></canvas>
+
+          <!-- Noon-Null Banner Overlay -->
+          <div id="noonNullBadge" class="hidden absolute top-4 left-1/2 -translate-x-1/2 bg-glare text-ink border-2 border-ink px-4 py-1.5 rounded font-mono text-xs font-semibold tracking-widest uppercase noon-pulse pointer-events-none">
+            ☀ NOON-NULL // ZENITH RESET — TAX COLLECTION FROZEN
+          </div>
+
+          <!-- Corner Compass / Zoning Overlay -->
+          <div class="absolute bottom-3 left-3 bg-sandstone/90 backdrop-blur-xs border hairline px-3 py-1.5 rounded font-mono text-[10px] tracking-wider uppercase pointer-events-none">
+            ZONING: <span id="tel-zoning" class="font-semibold text-ink">CONTESTED BORDER</span>
+          </div>
+        </div>
+
+        <!-- Interactive Controls Bar -->
+        <div class="p-4 sm:p-5 bg-sandstone border-t hairline space-y-4">
+          <!-- Solar Time Slider Row -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+            <button id="btnPlayPause" class="shrink-0 px-4 py-2 rounded bg-ink text-glare font-mono text-xs tracking-wider uppercase hover:bg-brass transition-colors flex items-center justify-center gap-2">
+              <span id="playIcon">▶</span> <span id="playLabel">PLAY DAY</span>
+            </button>
+
+            <div class="flex-1">
+              <div class="flex justify-between font-mono text-[10px] tracking-wider uppercase text-ink/70 mb-1.5">
+                <span>06:00 LONG SPEARS</span>
+                <span class="text-terracotta font-semibold">12:00 NOON-NULL</span>
+                <span>18:30 FLOOD OF DARK</span>
+              </div>
+              <input id="solarSlider" type="range" min="6" max="18.5" step="0.05" value="9.5" class="solar-slider" />
+            </div>
+          </div>
+
+          <!-- World Layer Toggles & Seed Generator -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t hairline">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="toggleSurvey" data-active="true" class="toggle-btn px-3 py-2 rounded border font-mono text-[11px] tracking-wider uppercase">
+                [MERIDIAN SURVEY]
+              </button>
+              <button id="toggleCanopies" data-active="true" class="toggle-btn px-3 py-2 rounded border font-mono text-[11px] tracking-wider uppercase">
+                [RAG-SAIL CANOPIES]
+              </button>
+              <button id="toggleGlare" data-active="false" class="toggle-btn px-3 py-2 rounded border font-mono text-[11px] tracking-wider uppercase">
+                [GLARE-STRIKE]
+              </button>
+            </div>
+
+            <button id="btnNewSeed" class="px-4 py-2 rounded border-2 border-ink bg-travertine hover:bg-ink hover:text-glare font-mono text-[11px] font-semibold tracking-wider uppercase transition-colors">
+              ↻ [NEW COURTYARD SEED]
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 02: URBAN STRATA & THE MECHANICS OF SHADE                     -->
+    <!-- ===================================================================== -->
+    <section id="city" class="py-16 border-b hairline">
+      <div class="flex flex-wrap items-baseline justify-between gap-4 mb-10">
+        <div>
+          <p class="font-mono text-[11px] tracking-widest uppercase text-brass mb-2">[02 // URBAN STRATA & CIVIC MECHANICS]</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-ink">Anatomy of a Sun-Taxed Metropolis</h2>
+        </div>
+        <p class="font-mono text-xs text-ink/70 max-w-md">
+          Elevation dictates who casts the shadow and who pays to stand beneath it.
+        </p>
+      </div>
+
+      <!-- 3-Tier Vertical Cross-Section -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border hairline rounded-lg overflow-hidden mb-14 bg-travertine">
+        <!-- Tier 1 -->
+        <div class="p-6 sm:p-7 border-b md:border-b-0 md:border-r hairline flex flex-col justify-between bg-glare/50">
+          <div>
+            <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-brass mb-3">
+              <span>STRATUM 01 // +40M TO +90M</span>
+              <span>UPPER TERRACES</span>
+            </div>
+            <h3 class="font-serif text-3xl mb-3 text-ink">The Gnomon Crown</h3>
+            <p class="text-sm text-ink/80 leading-relaxed">
+              Monumental cantilevered sandstone monoliths, louvered stone fins, rooftop brass heliostats, and licensed toll-arcades engineered by wealthy guilds to hoard clean shade while starving rival plazas below.
+            </p>
+          </div>
+          <div class="mt-6 pt-3 border-t hairline font-mono text-[10px] uppercase tracking-wider text-ink/60">
+            DOMINANT MATERIAL: CARVED LIMESTONE & POLISHED BRASS
+          </div>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="p-6 sm:p-7 border-b md:border-b-0 md:border-r hairline flex flex-col justify-between bg-sandstone">
+          <div>
+            <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-terracotta mb-3">
+              <span>STRATUM 02 // +5M TO +40M</span>
+              <span>MID-CITY</span>
+            </div>
+            <h3 class="font-serif text-3xl mb-3 text-ink">The Calibrated Plazas</h3>
+            <p class="text-sm text-ink/80 leading-relaxed">
+              Expansive public stone squares etched with brass meridian rails and chalk arcs. Here, Shade-Brokers auction square-degree-minutes while Chalk-Runners chase moving shadow lines with eviction wheels.
+            </p>
+          </div>
+          <div class="mt-6 pt-3 border-t hairline font-mono text-[10px] uppercase tracking-wider text-ink/60">
+            DOMINANT MATERIAL: ETCHED TRAVERTINE & CHALK LEDGERS
+          </div>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="p-6 sm:p-7 flex flex-col justify-between bg-ink text-sandstone">
+          <div>
+            <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-brass mb-3">
+              <span>STRATUM 03 // 0M TO +5M</span>
+              <span>LOWER COURTYARDS</span>
+            </div>
+            <h3 class="font-serif text-3xl mb-3 text-glare">The Warp &amp; Sliver</h3>
+            <p class="text-sm text-sandstone/80 leading-relaxed">
+              Narrow contested alleys where Rag-Sail Weavers sling quick-release cloth tarps and wet burlap ten minutes before afternoon glare hits, surviving in untaxable slivers of Orphan Shade and Double-Dark.
+            </p>
+          </div>
+          <div class="mt-6 pt-3 border-t border-sandstone/20 font-mono text-[10px] uppercase tracking-wider text-sandstone/60">
+            DOMINANT MATERIAL: PATCHED CANVAS, BAMBOO &amp; WIRE
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Interactive Lexicon / Law Cards -->
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="font-mono text-xs tracking-widest uppercase font-semibold text-ink">CODEX OF SHADE LAW // 06 CORE MECHANICS</h3>
+        <span class="font-mono text-[10px] uppercase text-ink/60 hidden sm:inline">HOVER TO SHIFT CAST SHADOW</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="law-card bg-sandstone border border-ink rounded-lg p-6">
+          <div class="font-mono text-[11px] text-brass uppercase tracking-widest mb-2">LAW 01 // PROPERTY</div>
+          <h4 class="font-serif text-2xl mb-2">Sliding Deeds</h4>
+          <p class="text-sm text-ink/80 leading-relaxed">
+            Residents do not buy land; they lease migrating polygons of shade ("Umbra-Minutes") marked by brass pins and chalk arcs hammered into plaza stone.
+          </p>
+        </article>
+
+        <article class="law-card bg-sandstone border border-ink rounded-lg p-6">
+          <div class="font-mono text-[11px] text-brass uppercase tracking-widest mb-2">LAW 02 // ARCHITECTURE</div>
+          <h4 class="font-serif text-2xl mb-2">Cantilever Overhang Wars</h4>
+          <p class="text-sm text-ink/80 leading-relaxed">
+            Wealthy guilds engineer absurdly angled stone fins and perforated screens to throw long, clean shadows onto their own toll-courtyards while starving neighbors.
+          </p>
+        </article>
+
+        <article class="law-card bg-sandstone border border-ink rounded-lg p-6">
+          <div class="font-mono text-[11px] text-terracotta uppercase tracking-widest mb-2">LAW 03 // ENFORCEMENT</div>
+          <h4 class="font-serif text-2xl mb-2">Glare-Strikes</h4>
+          <p class="text-sm text-ink/80 leading-relaxed">
+            Enforcers aim rooftop brass heliostats into untaxed alleys, bouncing harsh beams of reflected sunlight to evaporate illegal shade and drive people into paid arcades.
+          </p>
+        </article>
+
+        <article class="law-card bg-sandstone border border-ink rounded-lg p-6">
+          <div class="font-mono text-[11px] text-terracotta uppercase tracking-widest mb-2">LAW 04 // ZENITH</div>
+          <h4 class="font-serif text-2xl mb-2">Noon-Null (Zenith Reset)</h4>
+          <p class="text-sm text-ink/80 leading-relaxed">
+            For 40 minutes at midday, the sun sits dead overhead. Shadows collapse beneath rooflines, tax collection freezes, and street markets fold into white-out silence.
+          </p>
+        </article>
+
+        <article class="law-card bg-sandstone border border-ink rounded-lg p-6">
+          <div class="font-mono text-[11px] text-brass uppercase tracking-widest mb-2">LAW 05 // LOOPHOLES</div>
+          <h4 class="font-serif text-2xl mb-2">Orphan Shade &amp; Double-Dark</h4>
+          <p class="text-sm text-ink/80 leading-relaxed">
+            Slivers too narrow to meter cleanly become free resting spots; overlapping shadows from two rival towers create extra-cool pockets tangled in endless ownership disputes.
+          </p>
+        </article>
+
+        <article class="law-card bg-sandstone border border-ink rounded-lg p-6">
+          <div class="font-mono text-[11px] text-brass uppercase tracking-widest mb-2">LAW 06 // ANOMALY</div>
+          <h4 class="font-serif text-2xl mb-2">The Dust-Veil Amnesty</h4>
+          <p class="text-sm text-ink/80 leading-relaxed">
+            Rare haboob dust storms or solar eclipses erase direct glare, plunging the entire city into free, untaxable shade celebrated with wild unlicensed street markets.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 03: THE CIVIC CLOCK (INTERACTIVE DAILY SOLAR CYCLE)           -->
+    <!-- ===================================================================== -->
+    <section id="clock" class="py-16 border-b hairline">
+      <div class="flex flex-wrap items-baseline justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-[11px] tracking-widest uppercase text-brass mb-2">[03 // THE CIVIC SOLAR CLOCK]</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-ink">Five Economic Phases of the Sun</h2>
+        </div>
+        <p class="font-mono text-xs text-ink/70">
+          SELECT A PHASE TO INSPECT &amp; SYNC SIMULATOR
+        </p>
+      </div>
+
+      <!-- Interactive Horizontal Timeline Bar -->
+      <div id="clockTabs" class="grid grid-cols-1 sm:grid-cols-5 gap-2 mb-6">
+        <button data-phase="0" class="clock-tab text-left p-3.5 rounded border border-ink bg-ink text-glare transition-all">
+          <div class="font-mono text-[10px] opacity-75">06:00 – 09:00</div>
+          <div class="font-serif text-xl mt-0.5">The Long Spears</div>
+        </button>
+        <button data-phase="1" class="clock-tab text-left p-3.5 rounded border hairline bg-travertine hover:bg-sandstone transition-all">
+          <div class="font-mono text-[10px] opacity-75">09:00 – 11:40</div>
+          <div class="font-serif text-xl mt-0.5">The Tightening</div>
+        </button>
+        <button data-phase="2" class="clock-tab text-left p-3.5 rounded border hairline bg-travertine hover:bg-sandstone transition-all">
+          <div class="font-mono text-[10px] opacity-75">11:40 – 12:20</div>
+          <div class="font-serif text-xl mt-0.5">Noon-Null</div>
+        </button>
+        <button data-phase="3" class="clock-tab text-left p-3.5 rounded border hairline bg-travertine hover:bg-sandstone transition-all">
+          <div class="font-mono text-[10px] opacity-75">12:20 – 16:00</div>
+          <div class="font-serif text-xl mt-0.5">Overhang Wars</div>
+        </button>
+        <button data-phase="4" class="clock-tab text-left p-3.5 rounded border hairline bg-travertine hover:bg-sandstone transition-all">
+          <div class="font-mono text-[10px] opacity-75">16:00 – 18:30</div>
+          <div class="font-serif text-xl mt-0.5">Flood of Dark</div>
+        </button>
+      </div>
+
+      <!-- Phase Detail Readout Panel -->
+      <div class="bg-travertine border hairline rounded-lg p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider mb-2">
+            <span id="phaseTime" class="px-2 py-0.5 bg-ink text-glare rounded">06:00 – 09:00</span>
+            <span id="phaseRate" class="text-brass font-semibold">SHADE TARIFF: LOW // SURPLUS</span>
+          </div>
+          <h3 id="phaseTitle" class="font-serif text-3xl sm:text-4xl mb-3">The Long Spears</h3>
+          <p id="phaseDesc" class="text-sm sm:text-base text-ink/85 leading-relaxed">
+            Low eastern sun throws razor-sharp, sprawling shadows across entire city blocks. Umbra-Minutes are cheap, overlaps are chaotic, and morning deliveries race across the cool stone before the first retraction bell rings.
+          </p>
+        </div>
+
+        <div class="shrink-0">
+          <button id="btnSyncClock" class="w-full sm:w-auto px-5 py-3 rounded bg-ink text-glare font-mono text-xs tracking-wider uppercase hover:bg-brass transition-colors">
+            ↗ SYNC SIMULATOR TO THIS HOUR
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 04: TWO OPPOSING IDENTITIES (INTERACTIVE SPLIT COMPARISON)    -->
+    <!-- ===================================================================== -->
+    <section id="factions" class="py-16 border-b hairline">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-[11px] tracking-widest uppercase text-brass mb-2">[04 // TWO OPPOSING IDENTITIES]</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-ink">The Surveyor vs. The Canopy Runner</h2>
+        </div>
+
+        <!-- View Mode Toggle -->
+        <div class="inline-flex rounded border hairline overflow-hidden font-mono text-[11px] uppercase">
+          <button data-faction-view="both" class="faction-btn px-3 py-2 bg-ink text-glare">COMPARE BOTH</button>
+          <button data-faction-view="assessor" class="faction-btn px-3 py-2 bg-sandstone hover:bg-travertine">ASSESSOR</button>
+          <button data-faction-view="weaver" class="faction-btn px-3 py-2 bg-sandstone hover:bg-travertine">WEAVER</button>
+        </div>
+      </div>
+
+      <div id="factionGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- IDENTITY A: THE MERIDIAN ASSESSOR -->
+        <div id="cardAssessor" class="bg-sandstone border-2 border-ink rounded-lg p-6 sm:p-8 flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-brass mb-3">
+              <span>IDENTITY A // CIVIC SUNDIAL REGISTRY</span>
+              <span>ORDER &amp; GEOMETRY</span>
+            </div>
+            <h3 class="font-serif text-4xl mb-4">The Meridian Assessor</h3>
+
+            <blockquote class="font-serif italic text-2xl text-ink border-l-2 border-brass pl-4 mb-6">
+              “A shadow unmeasured is a riot waiting for two o'clock.”
+            </blockquote>
+
+            <dl class="space-y-4 text-sm">
+              <div>
+                <dt class="font-mono text-[10px] uppercase tracking-wider text-ink/60">ROLE</dt>
+                <dd class="text-ink/90 mt-0.5">Municipal solar surveyor mapping shadow boundaries with brass inclinometers, chalk wheels, and sun-path tables.</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] uppercase tracking-wider text-ink/60">ETHOS</dt>
+                <dd class="text-ink/90 mt-0.5">Precision, legible geometry, and civic survival through measurement. Without regulated overhangs, the wealthy would wall off the skyline and bake the lower city.</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] uppercase tracking-wider text-ink/60">ARTIFACTS</dt>
+                <dd class="text-ink/90 mt-0.5">Brass inclinometer, engraved degree-tables, copper Umbra-Chits, parcel stamp.</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] uppercase tracking-wider text-ink/60">VISUAL SIGNATURE</dt>
+                <dd class="text-ink/90 mt-0.5">Monumental sandstone slabs, clean isometric cantilevers, stark ink-black raycast polygons, dotted survey arcs.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- IDENTITY B: THE RAG-SAIL WEAVER -->
+        <div id="cardWeaver" class="bg-ink text-sandstone border-2 border-ink rounded-lg p-6 sm:p-8 flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-terracotta mb-3">
+              <span>IDENTITY B // UNLICENSED CANOPY RUNNER</span>
+              <span>IMPROVISATION &amp; COMMONS</span>
+            </div>
+            <h3 class="font-serif text-4xl text-glare mb-4">The Rag-Sail Weaver</h3>
+
+            <blockquote class="font-serif italic text-2xl text-glare border-l-2 border-terracotta pl-4 mb-6">
+              “The earth turns for free. Why should the dark cost copper?”
+            </blockquote>
+
+            <dl class="space-y-4 text-sm">
+              <div>
+                <dt class="font-mono text-[10px] uppercase tracking-wider text-sandstone/55">ROLE</dt>
+                <dd class="text-sandstone/90 mt-0.5">Informal builder stringing patched canvas, slatted bamboo, and wire mesh between rooftops minutes before peak glare.</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] uppercase tracking-wider text-sandstone/55">ETHOS</dt>
+                <dd class="text-sandstone/90 mt-0.5">Immediate survival and shared commons. Taxing a shadow is as absurd as taxing a breeze; cool air belongs to whoever stands in it.</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] uppercase tracking-wider text-sandstone/55">ARTIFACTS</dt>
+                <dd class="text-sandstone/90 mt-0.5">Quick-release tension hooks (drops an alley canopy in 12 seconds), weighted stitched canvas, salvaged reed slats.</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[10px] uppercase tracking-wider text-sandstone/55">VISUAL SIGNATURE</dt>
+                <dd class="text-sandstone/90 mt-0.5">Slanted improvised tarps, zebra-striped dappled shadow grids, diagonal clotheslines cutting across official parcel lines.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 05: CORE METAPHORS (EDITORIAL PLATES WITH GEOMETRIC SVGs)     -->
+    <!-- ===================================================================== -->
+    <section id="metaphors" class="py-16 border-b hairline">
+      <div class="mb-10">
+        <p class="font-mono text-[11px] tracking-widest uppercase text-brass mb-2">[05 // CORE METAPHORS]</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-ink">Three Spatial Axioms</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Plate 1 -->
+        <div class="bg-travertine border hairline rounded-lg p-6 flex flex-col justify-between">
+          <div>
+            <div class="bg-sandstone border hairline rounded p-4 mb-5 flex items-center justify-center h-44">
+              <svg viewBox="0 0 200 140" class="w-full h-full" aria-label="Moving Polygon Diagram">
+                <circle cx="100" cy="70" r="54" fill="none" stroke="#B5832A" stroke-width="1" stroke-dasharray="3 3" />
+                <polygon points="80,50 120,50 155,95 110,105" fill="#111420" opacity="0.2" />
+                <polygon points="80,50 120,50 135,115 90,115" fill="#111420" opacity="0.5" />
+                <polygon points="80,50 120,50 100,118 65,105" fill="#111420" />
+                <rect x="80" y="38" width="40" height="14" fill="#EFE7D6" stroke="#111420" stroke-width="1.5" />
+                <circle cx="100" cy="118" r="3" fill="#B5832A" />
+              </svg>
+            </div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-brass mb-1">AXIOM 01</div>
+            <h3 class="font-serif text-2xl mb-2">Ownership as a Moving Polygon</h3>
+            <p class="text-sm text-ink/80 leading-relaxed">
+              You can never truly own shade because the planet refuses to stop turning; every deed is an illusion of permanence drawn over a clock.
+            </p>
+          </div>
+        </div>
+
+        <!-- Plate 2 -->
+        <div class="bg-travertine border hairline rounded-lg p-6 flex flex-col justify-between">
+          <div>
+            <div class="bg-sandstone border hairline rounded p-4 mb-5 flex items-center justify-center h-44">
+              <svg viewBox="0 0 200 140" class="w-full h-full" aria-label="Architecture of Subtraction Diagram">
+                <line x1="20" y1="20" x2="180" y2="20" stroke="#B85334" stroke-width="1" stroke-dasharray="2 3" />
+                <polygon points="45,45 145,45 145,58 75,58 75,115 45,115" fill="#EFE7D6" stroke="#111420" stroke-width="1.5" />
+                <polygon points="75,58 145,58 165,115 75,115" fill="#111420" />
+                <line x1="145" y1="45" x2="165" y2="115" stroke="#B5832A" stroke-width="1.2" stroke-dasharray="3 2" />
+              </svg>
+            </div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-brass mb-1">AXIOM 02</div>
+            <h3 class="font-serif text-2xl mb-2">Architecture as Subtraction</h3>
+            <p class="text-sm text-ink/80 leading-relaxed">
+              Buildings here are not judged by what they add to the skyline, but by the exact geometry of the light they block out from the sky.
+            </p>
+          </div>
+        </div>
+
+        <!-- Plate 3 -->
+        <div class="bg-travertine border hairline rounded-lg p-6 flex flex-col justify-between">
+          <div>
+            <div class="bg-glare border hairline rounded p-4 mb-5 flex items-center justify-center h-44">
+              <svg viewBox="0 0 200 140" class="w-full h-full" aria-label="Light as Enforcer Diagram">
+                <rect x="10" y="10" width="180" height="120" fill="#FFFDF5" />
+                <polygon points="30,30 160,30 130,115 30,115" fill="#111420" />
+                <polygon points="105,10 125,10 85,130 65,130" fill="#FFFDF5" />
+                <line x1="115" y1="10" x2="75" y2="130" stroke="#B85334" stroke-width="1.5" stroke-dasharray="4 3" />
+              </svg>
+            </div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-terracotta mb-1">AXIOM 03</div>
+            <h3 class="font-serif text-2xl mb-2">Light as Enforcer, Dark as Refuge</h3>
+            <p class="text-sm text-ink/80 leading-relaxed">
+              Inverting classical visual tropes: full white glare is hostile and lethal; crisp, heavy ink-black shapes are where human life gathers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 06: LONG-FORM GENERATIVE ARTWORK SPECIFICATION                -->
+    <!-- ===================================================================== -->
+    <section id="spec" class="py-16">
+      <div class="flex flex-wrap items-baseline justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-[11px] tracking-widest uppercase text-brass mb-2">[06 // LONG-FORM GENERATIVE SPECIFICATION]</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-ink">Algorithmic Trait Architecture</h2>
+        </div>
+        <span class="font-mono text-xs text-ink/70">DETERMINISTIC SEED MATRIX // 6 PRIMARY AXES</span>
+      </div>
+
+      <div class="overflow-x-auto border hairline rounded-lg bg-sandstone">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-ink text-glare font-mono text-[11px] uppercase tracking-wider">
+              <th class="p-4">Trait Parameter</th>
+              <th class="p-4">World Mechanic</th>
+              <th class="p-4">Visual Variation Across Seeds</th>
+              <th class="p-4">Rarity Tier</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ink/15 text-sm">
+            <tr class="hover:bg-travertine/60 transition-colors">
+              <td class="p-4 font-mono font-semibold text-xs">Solar Azimuth &amp; Elevation</td>
+              <td class="p-4 text-ink/80">Time of day &amp; tax cycle</td>
+              <td class="p-4 text-ink/80">Long morning spears, interlocking afternoon blocks, or brutal near-Zenith Noon-Null slivers.</td>
+              <td class="p-4"><span class="px-2 py-0.5 rounded bg-terracotta/15 text-terracotta font-mono text-[11px] font-semibold">NOON-NULL 4%</span></td>
+            </tr>
+            <tr class="hover:bg-travertine/60 transition-colors">
+              <td class="p-4 font-mono font-semibold text-xs">Zoning Ratio</td>
+              <td class="p-4 text-ink/80">Civic control vs. squatting</td>
+              <td class="p-4 text-ink/80">Pure monumental sandstone plazas, chaotic woven canopy tenements, or contested border courtyards.</td>
+              <td class="p-4"><span class="px-2 py-0.5 rounded bg-ink/10 text-ink font-mono text-[11px]">BALANCED 55%</span></td>
+            </tr>
+            <tr class="hover:bg-travertine/60 transition-colors">
+              <td class="p-4 font-mono font-semibold text-xs">Screen Perforation</td>
+              <td class="p-4 text-ink/80">Architectural craft (Jaali / Slats)</td>
+              <td class="p-4 text-ink/80">Solid ink-black stone shadows mixed with stippled limestone lattices and striped reed canopies.</td>
+              <td class="p-4"><span class="px-2 py-0.5 rounded bg-brass/20 text-ink font-mono text-[11px]">LATTICE 28%</span></td>
+            </tr>
+            <tr class="hover:bg-travertine/60 transition-colors">
+              <td class="p-4 font-mono font-semibold text-xs">Glare-Mirror Anomaly</td>
+              <td class="p-4 text-ink/80">Enforcement &amp; sabotage</td>
+              <td class="p-4 text-ink/80">A blinding reflected heliostat beam slices diagonally across a dark shadow polygon, evaporating shade.</td>
+              <td class="p-4"><span class="px-2 py-0.5 rounded bg-terracotta text-glare font-mono text-[11px] font-semibold">RARE 7%</span></td>
+            </tr>
+            <tr class="hover:bg-travertine/60 transition-colors">
+              <td class="p-4 font-mono font-semibold text-xs">Atmospheric State</td>
+              <td class="p-4 text-ink/80">Weather &amp; tax amnesty</td>
+              <td class="p-4 text-ink/80">Crisp desert clarity, ochre dust-haze, or ultra-rare Dust-Veil Amnesty / Eclipse with zero hard glare.</td>
+              <td class="p-4"><span class="px-2 py-0.5 rounded bg-ink text-brass font-mono text-[11px] font-semibold">AMNESTY 2%</span></td>
+            </tr>
+            <tr class="hover:bg-travertine/60 transition-colors">
+              <td class="p-4 font-mono font-semibold text-xs">Survey Layer</td>
+              <td class="p-4 text-ink/80">Assessor's ground markup</td>
+              <td class="p-4 text-ink/80">Dotted sun-arcs, brass pin coordinates, parcel numbers, and chalk eviction rings across the stone.</td>
+              <td class="p-4"><span class="px-2 py-0.5 rounded bg-ink/10 text-ink font-mono text-[11px]">FULL LEDGER 40%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ARCHITECTURAL TITLE BLOCK FOOTER -->
+  <footer class="border-t-2 border-ink bg-travertine mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs">
+      <div>
+        <div class="font-semibold tracking-widest uppercase text-ink">
+          THE SHADOW-TAX COURTYARDS // SPECULATIVE WORLD &amp; GENERATIVE SYSTEM ARCHIVE
+        </div>
+        <div class="text-ink/65 mt-1">
+          ISOMETRIC RAYCAST PROTOTYPE · MERIDIAN ASSESSOR &amp; RAG-SAIL WEAVER
+        </div>
+      </div>
+      <div class="text-brass tracking-widest uppercase">
+        SOL-TAX REGISTRY · PLATE 01–06
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE SIMULATOR & UI LOGIC                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    (() => {
+      // ---------------------------------------------------------------------
+      // 1. DETERMINISTIC PRNG (Mulberry32)
+      // ---------------------------------------------------------------------
+      function mulberry32(a) {
+        return function () {
+          let t = (a += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // ---------------------------------------------------------------------
+      // 2. STATE & DOM REFERENCES
+      // ---------------------------------------------------------------------
+      const canvas = document.getElementById('courtyardCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const solarSlider = document.getElementById('solarSlider');
+      const btnPlayPause = document.getElementById('btnPlayPause');
+      const playIcon = document.getElementById('playIcon');
+      const playLabel = document.getElementById('playLabel');
+      const btnNewSeed = document.getElementById('btnNewSeed');
+
+      const toggleSurvey = document.getElementById('toggleSurvey');
+      const toggleCanopies = document.getElementById('toggleCanopies');
+      const toggleGlare = document.getElementById('toggleGlare');
+
+      const telSeed = document.getElementById('tel-seed');
+      const telTime = document.getElementById('tel-time');
+      const telAz = document.getElementById('tel-az');
+      const telEl = document.getElementById('tel-el');
+      const telShade = document.getElementById('tel-shade');
+      const telAnomaly = document.getElementById('tel-anomaly');
+      const telZoning = document.getElementById('tel-zoning');
+      const noonNullBadge = document.getElementById('noonNullBadge');
+
+      const state = {
+        seed: 0x7F3A9C,
+        hour: 9.5,
+        playing: false,
+        showSurvey: true,
+        showCanopies: true,
+        showGlare: false,
+        buildings: [],
+        canopies: [],
+        zoningLabel: 'CONTESTED BORDER',
+      };
+
+      const GRID_SIZE = 7;
+
+      // ---------------------------------------------------------------------
+      // 3. PROCEDURAL COURTYARD GENERATOR
+      // ---------------------------------------------------------------------
+      function generateCourtyard(seedInt) {
+        const rand = mulberry32(seedInt);
+        state.buildings = [];
+        state.canopies = [];
+
+        const zoningRoll = rand();
+        let density = 0.42;
+        if (zoningRoll < 0.33) {
+          state.zoningLabel = 'MONUMENTAL PLAZA';
+          density = 0.32;
+        } else if (zoningRoll < 0.66) {
+          state.zoningLabel = 'CONTESTED BORDER';
+          density = 0.44;
+        } else {
+          state.zoningLabel = 'DENSE TENEMENT';
+          density = 0.56;
+        }
+
+        // Generate towers & cantilevers around the courtyard perimeter & select inner blocks
+        const occupied = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(false));
+
+        for (let gx = 0; gx < GRID_SIZE; gx++) {
+          for (let gy = 0; gy < GRID_SIZE; gy++) {
+            const isCenter = gx >= 2 && gx <= 4 && gy >= 2 && gy <= 4;
+            const chance = isCenter ? density * 0.22 : density * 1.15;
+
+            if (rand() < chance) {
+              const h = isCenter
+                ? 0.9 + rand() * 1.1
+                : 1.4 + rand() * 2.4;
+              const hasCantilever = rand() < 0.55;
+              const cantDir = rand() < 0.5 ? 'x' : 'y';
+              const cantAmount = hasCantilever ? 0.45 + rand() * 0.45 : 0;
+              const hasJaali = rand() < 0.4;
+              const tone = rand() < 0.5 ? '#E5DAC4' : '#DDD0B5';
+
+              state.buildings.push({
+                gx,
+                gy,
+                w: 0.92,
+                d: 0.92,
+                h,
+                hasCantilever,
+                cantDir,
+                cantAmount,
+                hasJaali,
+                tone,
+              });
+              occupied[gx][gy] = true;
+            }
+          }
+        }
+
+        // Ensure at least 5 structures exist
+        if (state.buildings.length < 5) {
+          state.buildings.push(
+            { gx: 1, gy: 1, w: 0.92, d: 0.92, h: 3.1, hasCantilever: true, cantDir: 'x', cantAmount: 0.75, hasJaali: true, tone: '#E5DAC4' },
+            { gx: 5, gy: 1, w: 0.92, d: 0.92, h: 2.5, hasCantilever: true, cantDir: 'y', cantAmount: 0.65, hasJaali: false, tone: '#DDD0B5' },
+            { gx: 1, gy: 5, w: 0.92, d: 0.92, h: 2.2, hasCantilever: false, cantDir: 'x', cantAmount: 0, hasJaali: true, tone: '#E5DAC4' }
+          );
+        }
+
+        // Sort buildings back-to-front for isometric painter's algorithm
+        state.buildings.sort((a, b) => (a.gx + a.gy) - (b.gx + b.gy));
+
+        // Generate 3 to 5 Rag-Sail Canopies slung across open courtyard gaps
+        const canopyCount = 3 + Math.floor(rand() * 3);
+        const palette = ['#B85334', '#B5832A', '#3B4859', '#9E472D'];
+        for (let i = 0; i < canopyCount; i++) {
+          const cx = 1 + rand() * (GRID_SIZE - 3);
+          const cy = 1 + rand() * (GRID_SIZE - 3);
+          const cw = 1.1 + rand() * 1.1;
+          const cd = 0.7 + rand() * 0.7;
+          const ch = 1.1 + rand() * 0.9;
+          state.canopies.push({
+            x: cx,
+            y: cy,
+            w: cw,
+            d: cd,
+            z: ch,
+            color: palette[Math.floor(rand() * palette.length)],
+          });
+        }
+
+        telSeed.textContent = '0x' + seedInt.toString(16).toUpperCase().padStart(6, '0');
+        telZoning.textContent = state.zoningLabel;
+      }
+
+      // ---------------------------------------------------------------------
+      // 4. ISOMETRIC PROJECTION & CONVEX HULL HELPERS
+      // ---------------------------------------------------------------------
+      function getMetrics() {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        const tile = Math.min(w / (GRID_SIZE * 2.35), h / (GRID_SIZE * 1.55));
+        const originX = w * 0.5;
+        const originY = h * 0.25;
+        return { w, h, tile, originX, originY };
+      }
+
+      function iso(x, y, z, m) {
+        const sx = m.originX + (x - y) * m.tile;
+        const sy = m.originY + (x + y) * (m.tile * 0.5) - z * (m.tile * 0.72);
+        return { x: sx, y: sy };
+      }
+
+      // Andrew's Monotone Chain Convex Hull for clean projected shadow polygons
+      function convexHull(pts) {
+        if (pts.length <= 3) return pts;
+        const sorted = pts.slice().sort((a, b) => (a.x === b.x ? a.y - b.y : a.x - b.x));
+        const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+        const lower = [];
+        for (const p of sorted) {
+          while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) {
+            lower.pop();
+          }
+          lower.push(p);
+        }
+        const upper = [];
+        for (let i = sorted.length - 1; i >= 0; i--) {
+          const p = sorted[i];
+          while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) {
+            upper.pop();
+          }
+          upper.push(p);
+        }
+        upper.pop();
+        lower.pop();
+        return lower.concat(upper);
+      }
+
+      // ---------------------------------------------------------------------
+      // 5. SOLAR MATH & RENDERING LOOP
+      // ---------------------------------------------------------------------
+      function formatHour(hr) {
+        const h = Math.floor(hr);
+        const m = Math.round((hr - h) * 60);
+        const hh = String(m === 60 ? h + 1 : h).padStart(2, '0');
+        const mm = String(m === 60 ? 0 : m).padStart(2, '0');
+        return `${hh}:${mm}`;
+      }
+
+      function drawPoly(pts, fill, stroke, lineWidth = 1) {
+        if (!pts.length) return;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.closePath();
+        if (fill) {
+          ctx.fillStyle = fill;
+          ctx.fill();
+        }
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = lineWidth;
+          ctx.stroke();
+        }
+      }
+
+      function render() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cw = canvas.clientWidth;
+        const ch = canvas.clientHeight;
+        if (canvas.width !== Math.floor(cw * dpr) || canvas.height !== Math.floor(ch * dpr)) {
+          canvas.width = Math.floor(cw * dpr);
+          canvas.height = Math.floor(ch * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const m = getMetrics();
+        const hr = state.hour;
+
+        // Solar elevation & azimuth
+        const t = (hr - 6) / 12.5; // 0 at 06:00, 1 at 18:30
+        const elevRad = Math.max(0.14, Math.sin(t * Math.PI) * 1.48); // Peak ~85 deg at noon
+        const elevDeg = (elevRad * 180) / Math.PI;
+        const azDeg = 75 + t * 210; // Sweeps East -> South -> West
+        const azRad = (azDeg * Math.PI) / 180;
+
+        const isNoonNull = hr >= 11.67 && hr <= 12.33;
+
+        // Shadow offset per unit height on ground plane
+        const shadowScale = isNoonNull ? 0.08 : Math.min(2.6, 1 / Math.tan(elevRad));
+        const sdx = Math.cos(azRad) * shadowScale;
+        const sdy = Math.sin(azRad) * shadowScale;
+
+        // Background sandstone wash (brighter during Noon-Null)
+        ctx.fillStyle = isNoonNull ? '#FBF6E8' : '#EFE7D6';
+        ctx.fillRect(0, 0, cw, ch);
+
+        // Draw Courtyard Base Slab
+        const p0 = iso(0, 0, 0, m);
+        const p1 = iso(GRID_SIZE, 0, 0, m);
+        const p2 = iso(GRID_SIZE, GRID_SIZE, 0, m);
+        const p3 = iso(0, GRID_SIZE, 0, m);
+
+        // Slab thickness
+        const slabDepth = 0.25;
+        drawPoly([p3, p2, iso(GRID_SIZE, GRID_SIZE, -slabDepth, m), iso(0, GRID_SIZE, -slabDepth, m)], '#D1C2A5', '#111420', 1);
+        drawPoly([p2, p1, iso(GRID_SIZE, 0, -slabDepth, m), iso(GRID_SIZE, GRID_SIZE, -slabDepth, m)], '#C2B192', '#111420', 1);
+        drawPoly([p0, p1, p2, p3], isNoonNull ? '#FFFDF5' : '#EFE7D6', '#111420', 1.2);
+
+        // Subtle stone grid lines
+        ctx.strokeStyle = 'rgba(17, 20, 32, 0.12)';
+        ctx.lineWidth = 1;
+        for (let i = 1; i < GRID_SIZE; i++) {
+          const a = iso(i, 0, 0, m), b = iso(i, GRID_SIZE, 0, m);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          const c = iso(0, i, 0, m), d = iso(GRID_SIZE, i, 0, m);
+          ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+        }
+
+        // Clip shadows to courtyard floor so it stays crisp
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y);
+        ctx.closePath();
+        ctx.clip();
+
+        // 1. PROJECT BUILDING & CANTILEVER SHADOWS
+        let estimatedShadowArea = 0;
+        for (const b of state.buildings) {
+          const bx0 = b.gx, bx1 = b.gx + b.w;
+          const by0 = b.gy, by1 = b.gy + b.d;
+
+          // Cantilever roof footprint
+          const rx0 = bx0;
+          const ry0 = by0;
+          const rx1 = b.hasCantilever && b.cantDir === 'x' ? bx1 + b.cantAmount : bx1;
+          const ry1 = b.hasCantilever && b.cantDir === 'y' ? by1 + b.cantAmount : by1;
+
+          const footprint = [
+            iso(bx0, by0, 0, m), iso(bx1, by0, 0, m), iso(bx1, by1, 0, m), iso(bx0, by1, 0, m),
+            iso(rx0 + sdx * b.h, ry0 + sdy * b.h, 0, m),
+            iso(rx1 + sdx * b.h, ry0 + sdy * b.h, 0, m),
+            iso(rx1 + sdx * b.h, ry1 + sdy * b.h, 0, m),
+            iso(rx0 + sdx * b.h, ry1 + sdy * b.h, 0, m),
+          ];
+
+          const hull = convexHull(footprint);
+          drawPoly(hull, 'rgba(17, 20, 32, 0.84)', null);
+          estimatedShadowArea += shadowScale * b.h * 0.9;
+        }
+
+        // 2. PROJECT RAG-SAIL CANOPY DAPPLED SHADOWS
+        if (state.showCanopies) {
+          for (const c of state.canopies) {
+            const ox = sdx * c.z;
+            const oy = sdy * c.z;
+            const cPts = [
+              iso(c.x + ox, c.y + oy, 0, m),
+              iso(c.x + c.w + ox, c.y + oy, 0, m),
+              iso(c.x + c.w + ox, c.y + c.d + oy, 0, m),
+              iso(c.x + ox, c.y + c.d + oy, 0, m),
+            ];
+            drawPoly(cPts, 'rgba(17, 20, 32, 0.52)', null);
+
+            // Zebra slat lines inside canopy shadow
+            ctx.strokeStyle = 'rgba(239, 231, 214, 0.35)';
+            ctx.lineWidth = 1.5;
+            for (let s = 0.2; s < 1; s += 0.2) {
+              const s1 = iso(c.x + c.w * s + ox, c.y + oy, 0, m);
+              const s2 = iso(c.x + c.w * s + ox, c.y + c.d + oy, 0, m);
+              ctx.beginPath(); ctx.moveTo(s1.x, s1.y); ctx.lineTo(s2.x, s2.y); ctx.stroke();
+            }
+            estimatedShadowArea += c.w * c.d * 0.7;
+          }
+        }
+
+        // 3. GLARE-STRIKE HELIOSTAT BEAM (Evaporates shadow polygon on floor)
+        let glareOrigin = null;
+        let glareTarget = iso(3.5, 3.5, 0, m);
+        if (state.showGlare && state.buildings.length > 0) {
+          const tallest = state.buildings.reduce((acc, cur) => (cur.h > acc.h ? cur : acc), state.buildings[0]);
+          glareOrigin = iso(tallest.gx + 0.45, tallest.gy + 0.45, tallest.h + 0.25, m);
+
+          // Searing illuminated trapezoid on courtyard floor
+          const gPoly = [
+            iso(2.6, 2.8, 0, m),
+            iso(4.4, 2.5, 0, m),
+            iso(4.6, 4.3, 0, m),
+            iso(2.8, 4.5, 0, m),
+          ];
+          drawPoly(gPoly, '#FFFDF5', '#B85334', 1.5);
+        }
+
+        // 4. MERIDIAN SURVEY OVERLAY (Brass arcs, pins, parcels)
+        if (state.showSurvey) {
+          const center = iso(GRID_SIZE / 2, GRID_SIZE / 2, 0, m);
+          ctx.strokeStyle = 'rgba(181, 131, 42, 0.75)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.ellipse(center.x, center.y, m.tile * 2.6, m.tile * 1.3, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Parcel labels & brass pins
+          ctx.font = '600 9px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#B5832A';
+          let pNum = 1;
+          for (let gx = 1; gx < GRID_SIZE - 1; gx += 2) {
+            for (let gy = 1; gy < GRID_SIZE - 1; gy += 2) {
+              const pt = iso(gx + 0.5, gy + 0.5, 0, m);
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, 2.2, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillText(`P-0${pNum++}`, pt.x + 5, pt.y + 3);
+            }
+          }
+        }
+
+        ctx.restore(); // End courtyard floor clip
+
+        // 5. DRAW ISOMETRIC BUILDINGS & CANTILEVERS
+        for (const b of state.buildings) {
+          const x0 = b.gx, x1 = b.gx + b.w;
+          const y0 = b.gy, y1 = b.gy + b.d;
+          const h = b.h;
+
+          // Right face (facing +x)
+          drawPoly(
+            [iso(x1, y0, 0, m), iso(x1, y1, 0, m), iso(x1, y1, h, m), iso(x1, y0, h, m)],
+            '#CBBBA0', '#111420', 1
+          );
+          // Left face (facing +y)
+          drawPoly(
+            [iso(x0, y1, 0, m), iso(x1, y1, 0, m), iso(x1, y1, h, m), iso(x0, y1, h, m)],
+            '#B8A586', '#111420', 1
+          );
+
+          // Perforated Jaali dots on left face
+          if (b.hasJaali) {
+            ctx.fillStyle = '#111420';
+            for (let r = 0.25; r < 0.8; r += 0.25) {
+              for (let c = 0.25; c < 0.8; c += 0.25) {
+                const jp = iso(x0 + b.w * c, y1, h * r, m);
+                ctx.fillRect(jp.x - 1, jp.y - 1, 2, 2);
+              }
+            }
+          }
+
+          // Top roof (with optional cantilever overhang)
+          const rx1 = b.hasCantilever && b.cantDir === 'x' ? x1 + b.cantAmount : x1;
+          const ry1 = b.hasCantilever && b.cantDir === 'y' ? y1 + b.cantAmount : y1;
+          drawPoly(
+            [iso(x0, y0, h, m), iso(rx1, y0, h, m), iso(rx1, ry1, h, m), iso(x0, ry1, h, m)],
+            isNoonNull ? '#FFFDF5' : b.tone, '#111420', 1.1
+          );
+        }
+
+        // 6. DRAW RAG-SAIL CANOPIES IN 3D SPACE
+        if (state.showCanopies) {
+          for (const c of state.canopies) {
+            const c0 = iso(c.x, c.y, c.z, m);
+            const c1 = iso(c.x + c.w, c.y, c.z + 0.12, m);
+            const c2 = iso(c.x + c.w, c.y + c.d, c.z, m);
+            const c3 = iso(c.x, c.y + c.d, c.z - 0.08, m);
+            drawPoly([c0, c1, c2, c3], c.color, '#111420', 1);
+
+            // Tension ropes
+            ctx.strokeStyle = 'rgba(17, 20, 32, 0.55)';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(c0.x, c0.y); ctx.lineTo(iso(c.x, c.y, 0, m).x, iso(c.x, c.y, 0, m).y);
+            ctx.moveTo(c2.x, c2.y); ctx.lineTo(iso(c.x + c.w, c.y + c.d, 0, m).x, iso(c.x + c.w, c.y + c.d, 0, m).y);
+            ctx.stroke();
+          }
+        }
+
+        // 7. DRAW GLARE-STRIKE BEAM ABOVE ARCHITECTURE
+        if (state.showGlare && glareOrigin) {
+          // Brass heliostat mirror on rooftop
+          ctx.fillStyle = '#B5832A';
+          ctx.strokeStyle = '#111420';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(glareOrigin.x, glareOrigin.y, 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Reflected beam
+          const grad = ctx.createLinearGradient(glareOrigin.x, glareOrigin.y, glareTarget.x, glareTarget.y);
+          grad.addColorStop(0, 'rgba(255, 253, 245, 0.95)');
+          grad.addColorStop(1, 'rgba(181, 131, 42, 0.35)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(glareOrigin.x, glareOrigin.y);
+          ctx.lineTo(glareTarget.x, glareTarget.y);
+          ctx.stroke();
+        }
+
+        // Update Telemetry HUD
+        telTime.textContent = formatHour(hr);
+        telAz.textContent = `${azDeg.toFixed(1)}°`;
+        telEl.textContent = `${elevDeg.toFixed(1)}°`;
+        const shadePct = isNoonNull
+          ? 2.4
+          : Math.min(88, Math.max(8, (estimatedShadowArea / (GRID_SIZE * GRID_SIZE)) * 100));
+        telShade.textContent = `${shadePct.toFixed(1)}%`;
+
+        if (isNoonNull) {
+          noonNullBadge.classList.remove('hidden');
+          telAnomaly.textContent = 'NOON-NULL // FROZEN';
+          telAnomaly.className = 'px-2 py-0.5 rounded bg-glare text-ink font-semibold border border-glare';
+        } else if (state.showGlare) {
+          noonNullBadge.classList.add('hidden');
+          telAnomaly.textContent = 'GLARE-STRIKE ACTIVE';
+          telAnomaly.className = 'px-2 py-0.5 rounded bg-terracotta text-glare font-semibold';
+        } else {
+          noonNullBadge.classList.add('hidden');
+          telAnomaly.textContent = 'NOMINAL';
+          telAnomaly.className = 'px-2 py-0.5 rounded bg-sandstone/15 text-glare border border-glare/20';
+        }
+      }
+
+      // Animation Loop for Day Cycle
+      let lastTs = 0;
+      function tick(ts) {
+        if (state.playing) {
+          if (!lastTs) lastTs = ts;
+          const dt = (ts - lastTs) / 1000;
+          lastTs = ts;
+          state.hour += dt * 0.85;
+          if (state.hour > 18.5) state.hour = 6.0;
+          solarSlider.value = state.hour.toFixed(2);
+          render();
+        } else {
+          lastTs = 0;
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // ---------------------------------------------------------------------
+      // 6. EVENT LISTENERS (SIMULATOR CONTROLS)
+      // ---------------------------------------------------------------------
+      solarSlider.addEventListener('input', (e) => {
+        state.hour = parseFloat(e.target.value);
+        render();
+      });
+
+      btnPlayPause.addEventListener('click', () => {
+        state.playing = !state.playing;
+        playIcon.textContent = state.playing ? '❚❚' : '▶';
+        playLabel.textContent = state.playing ? 'PAUSE DAY' : 'PLAY DAY';
+      });
+
+      function bindToggle(btn, key) {
+        btn.addEventListener('click', () => {
+          state[key] = !state[key];
+          btn.setAttribute('data-active', String(state[key]));
+          render();
+        });
+      }
+      bindToggle(toggleSurvey, 'showSurvey');
+      bindToggle(toggleCanopies, 'showCanopies');
+      bindToggle(toggleGlare, 'showGlare');
+
+      btnNewSeed.addEventListener('click', () => {
+        state.seed = Math.floor(Math.random() * 0xffffff);
+        generateCourtyard(state.seed);
+        render();
+      });
+
+      window.addEventListener('resize', render);
+
+      // ---------------------------------------------------------------------
+      // 7. CIVIC SOLAR CLOCK INTERACTIVITY
+      // ---------------------------------------------------------------------
+      const phases = [
+        {
+          time: '06:00 – 09:00',
+          hour: 7.2,
+          rate: 'SHADE TARIFF: LOW // SURPLUS',
+          title: 'The Long Spears',
+          desc: 'Low eastern sun throws razor-sharp, sprawling shadows across entire city blocks. Umbra-Minutes are cheap, overlaps are chaotic, and morning deliveries race across the cool stone before the first retraction bell rings.',
+        },
+        {
+          time: '09:00 – 11:40',
+          hour: 10.4,
+          rate: 'SHADE TARIFF: RISING // CONTRACTION',
+          title: 'The Tightening',
+          desc: 'As solar elevation climbs, shadow polygons retract steadily toward their parent walls. Shade-Brokers hike prices every fifteen minutes while street stalls drag carpets inward inch by inch to stay behind the chalk line.',
+        },
+        {
+          time: '11:40 – 12:20',
+          hour: 12.0,
+          rate: 'SHADE TARIFF: 0 // TAX FREEZE',
+          title: 'Noon-Null (Zenith Reset)',
+          desc: 'The sun sits dead overhead. Every shadow collapses directly underneath its own roofline. Metered shade drops to zero, tax collection freezes, and the entire metropolis falls into a forty-minute white-out hush.',
+        },
+        {
+          time: '12:20 – 16:00',
+          hour: 14.3,
+          rate: 'SHADE TARIFF: PEAK // CONTESTED',
+          title: 'The Overhang Wars',
+          desc: 'Peak commercial heat and maximum tariff rates. Rooftop brass heliostats fire Glare-Strikes into untaxed alleys while Rag-Sail Weavers sprint across upper terraces slinging quick-release canopies.',
+        },
+        {
+          time: '16:00 – 18:30',
+          hour: 17.4,
+          rate: 'SHADE TARIFF: CRASHING // DUSK',
+          title: 'The Flood of Dark',
+          desc: 'Shadows stretch rapidly eastward and spill over every parapet. The Umbra-Minute currency crashes before dusk as cool darkness floods the city for free until dawn.',
+        },
+      ];
+
+      let activePhaseIdx = 0;
+      const clockTabs = document.querySelectorAll('.clock-tab');
+      const phaseTime = document.getElementById('phaseTime');
+      const phaseRate = document.getElementById('phaseRate');
+      const phaseTitle = document.getElementById('phaseTitle');
+      const phaseDesc = document.getElementById('phaseDesc');
+      const btnSyncClock = document.getElementById('btnSyncClock');
+
+      clockTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activePhaseIdx = parseInt(tab.dataset.phase, 10);
+          const p = phases[activePhaseIdx];
+
+          clockTabs.forEach((t) => {
+            t.className = 'clock-tab text-left p-3.5 rounded border hairline bg-travertine hover:bg-sandstone transition-all';
+          });
+          tab.className = 'clock-tab text-left p-3.5 rounded border border-ink bg-ink text-glare transition-all';
+
+          phaseTime.textContent = p.time;
+          phaseRate.textContent = p.rate;
+          phaseTitle.textContent = p.title;
+          phaseDesc.textContent = p.desc;
+        });
+      });
+
+      btnSyncClock.addEventListener('click', () => {
+        const p = phases[activePhaseIdx];
+        state.playing = false;
+        playIcon.textContent = '▶';
+        playLabel.textContent = 'PLAY DAY';
+        state.hour = p.hour;
+        solarSlider.value = p.hour.toFixed(2);
+        render();
+        document.getElementById('simulator').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // ---------------------------------------------------------------------
+      // 8. FACTION SPLIT VIEW TOGGLE
+      // ---------------------------------------------------------------------
+      const factionBtns = document.querySelectorAll('.faction-btn');
+      const cardAssessor = document.getElementById('cardAssessor');
+      const cardWeaver = document.getElementById('cardWeaver');
+      const factionGrid = document.getElementById('factionGrid');
+
+      factionBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.factionView;
+          factionBtns.forEach((b) => {
+            b.className = 'faction-btn px-3 py-2 bg-sandstone hover:bg-travertine';
+          });
+          btn.className = 'faction-btn px-3 py-2 bg-ink text-glare';
+
+          if (mode === 'both') {
+            cardAssessor.classList.remove('hidden');
+            cardWeaver.classList.remove('hidden');
+            factionGrid.className = 'grid grid-cols-1 lg:grid-cols-2 gap-6';
+          } else if (mode === 'assessor') {
+            cardAssessor.classList.remove('hidden');
+            cardWeaver.classList.add('hidden');
+            factionGrid.className = 'grid grid-cols-1 gap-6';
+          } else {
+            cardAssessor.classList.add('hidden');
+            cardWeaver.classList.remove('hidden');
+            factionGrid.className = 'grid grid-cols-1 gap-6';
+          }
+        });
+      });
+
+      // ---------------------------------------------------------------------
+      // 9. INITIALIZE
+      // ---------------------------------------------------------------------
+      generateCourtyard(state.seed);
+      render();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
